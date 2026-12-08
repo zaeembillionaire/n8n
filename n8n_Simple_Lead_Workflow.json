@@ -1,0 +1,97 @@
+{
+  "name": "Simple Lead Processing Demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a9c7a2f0-0212-4f1e-9261-2b2ef9a08c01",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3695d90-91af-48a9-93d5-30e4a897b457",
+              "name": "customer_name",
+              "value": "Ali Ahmed",
+              "type": "string"
+            },
+            {
+              "id": "fef62ee8-4598-4dbf-99a8-4e1441ce70e6",
+              "name": "email",
+              "value": "ali@example.com",
+              "type": "string"
+            },
+            {
+              "id": "a741c9a8-7d35-4a3b-b4c8-06d23f2e56e8",
+              "name": "request",
+              "value": "I need information about your services.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0c23eb89-9a45-4c0f-8898-e68da1778f22",
+      "name": "Edit Fields - Sample Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $input.first().json;\nreturn [{ json: { ...lead, status: 'New Lead', thank_you_message: `Thanks ${lead.customer_name}, we have received your request.` } }];"
+      },
+      "id": "8d3a6c46-fb59-48f3-bc3b-98ab63a7aefa",
+      "name": "Code - Add Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields - Sample Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields - Sample Lead": {
+      "main": [
+        [
+          {
+            "node": "Code - Add Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9f1a8a95-8525-44a7-b10f-ea8a8bb8419a",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
